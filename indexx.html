@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Don Dino caffè | The Premium Ritual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --bg-black: #080707;
+            --transition-speed: 1.6s;
+            --easing: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body, html {
+            height: 100%; width: 100%;
+            overflow: hidden; 
+            background-color: var(--bg-black);
+            color: #fafaf9;
+            font-family: 'Poppins', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .serif { 
+            font-family: 'Playfair Display', serif;
+            /* Accentuează textul pentru a nu fi pierdut în imagine */
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .master-viewport {
+            width: 100vw; height: 100vh;
+            overflow: hidden; position: relative;
+        }
+
+        .master-slider {
+            display: flex;
+            height: 100%;
+            width: 1200vw; 
+            transition: transform var(--transition-speed) var(--easing);
+            will-change: transform;
+        }
+
+        .slide {
+            width: 100vw; height: 100vh;
+            flex-shrink: 0; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+
+        .slide-bg {
+            position: absolute; inset: 0; z-index: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.65;
+            transition: transform 12s linear;
+            filter: contrast(1.1) brightness(0.8);
+            background: #111;
+        }
+
+        .slide.active .slide-bg { transform: scale(1.12); }
+
+        .slide-overlay {
+            position: absolute; inset: 0;
+            /* Gradient mai întunecat pentru contrast maxim cu textul */
+            background: radial-gradient(circle at center, rgba(8,7,7,0.3) 0%, var(--bg-black) 98%);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative; z-index: 10;
+            width: 100%; max-width: 1300px;
+            padding: 0 6%;
+            text-align: center;
+        }
+
+        h1 { 
+            font-size: clamp(2.2rem, 7vw, 8rem); 
+            line-height: 0.9; 
+            color: var(--gold); 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            letter-spacing: -3px; 
+            margin-bottom: 20px;
+        }
+
+        h2 { 
+            font-size: clamp(1.8rem, 4.5vw, 4.2rem); 
+            line-height: 1.1; 
+            color: var(--gold); 
+            margin-bottom: 2rem; 
+        }
+
+        p { 
+            font-size: clamp(0.9rem, 1.2vw, 1.15rem); 
+            line-height: 1.8; 
+            color: #ffffff; 
+            font-weight: 400; 
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+        }
+
+        .story-card {
+            background: rgba(8,7,7,0.85);
+            backdrop-filter: blur(15px);
+            padding: clamp(20px, 4vw, 45px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-top: 30px;
+            text-align: left;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .menu-ritual {
+            width: 100%; max-width: 850px; margin: 0 auto;
+            background: rgba(8,7,7,0.8);
+            backdrop-filter: blur(25px);
+            padding: clamp(20px, 5vh, 60px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .menu-item {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .item-info { text-align: left; }
+        .item-info h4 { font-size: 1.25rem; font-weight: 600; color: #fff; text-shadow: none; }
+        .item-info span { font-size: 0.75rem; color: #aaa; text-transform: uppercase; letter-spacing: 2px; }
+        .item-price { color: var(--gold); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.5rem; text-shadow: none; }
+
+        .review-bubble {
+            font-style: italic; 
+            color: var(--gold); 
+            font-size: clamp(0.9rem, 1.1vw, 1.1rem); 
+            border-left: 3px solid var(--gold);
+            padding-left: 20px; 
+            margin-top: 25px;
+            text-align: left; 
+            background: rgba(0,0,0,0.2);
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .duo-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            height: 75vh;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        .duo-item { overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.3); height: 100%; position: relative; }
+        .duo-item img { width: 100%; height: 100%; object-fit: cover; transition: 2s var(--easing); }
+        .duo-item:hover img { transform: scale(1.1); }
+
+        .header-nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 35px 60px; display: flex; justify-content: space-between;
+            align-items: center; z-index: 100;
+        }
+
+        .logo { font-size: 26px; font-weight: 900; letter-spacing: 6px; text-transform: uppercase; cursor: pointer; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .logo span { color: var(--gold); }
+
+        .dots {
+            position: fixed; bottom: 35px; left: 50%;
+            transform: translateX(-50%); display: flex; gap: 15px; z-index: 100;
+        }
+        .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.2); cursor: pointer; transition: 0.4s;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .dot.active { background: var(--gold); transform: scale(2.2); box-shadow: 0 0 20px var(--gold); }
+
+        .btn-gold {
+            padding: 12px 35px; border: 1px solid var(--gold);
+            color: var(--gold); text-transform: uppercase;
+            font-size: 10px; font-weight: 700; letter-spacing: 3px;
+            transition: 0.4s; text-decoration: none;
+            background: rgba(0,0,0,0.6);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .btn-gold:hover { background: var(--gold); color: #000; transform: translateY(-2px); }
+
+        @media (max-width: 1024px) {
+            .header-nav { padding: 25px; }
+            .hide-mobile { display: none; }
+            .content { padding: 0 4%; }
+            .duo-container { height: 60vh; width: 90%; }
+        }
+
+        #loader { position: fixed; inset: 0; background: var(--bg-black); z-index: 1000; display: flex; justify-content: center; align-items: center; transition: 0.8s; }
+        .spinner { width: 40px; height: 40px; border: 2px solid rgba(212, 175, 55, 0.1); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div></div>
+
+    <header class="header-nav">
+        <div class="logo" onclick="jump(0)">DON DINO<span>.</span></div>
+        <div class="hide-mobile flex gap-12 text-[10px] uppercase font-bold tracking-[4px]">
+            <button onclick="jump(1)" class="hover:text-[#d4af37] transition">Poveste</button>
+            <button onclick="jump(4)" class="hover:text-[#d4af37] transition">Meniu Cafea</button>
+            <button onclick="jump(7)" class="hover:text-[#d4af37] transition">Pizza & Pasta</button>
+            <button onclick="jump(11)" class="hover:text-[#d4af37] transition">Contact</button>
+        </div>
+        <a href="tel:0767866661" class="btn-gold !py-2 !px-5 !text-[9px] !border-white/20 !text-white">Contact</a>
+    </header>
+
+    <div class="dots" id="dots-container"></div>
+
+    <div class="master-viewport">
+        <main class="master-slider" id="main-slider">
+            
+            <!-- SLIDE 0: INTRO -->
+            <section class="slide active">
+                <img src="https://images.unsplash.com/photo-1526367790999-0150786486a9?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Don Dino Vibe" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <p class="text-[#d4af37] text-[12px] uppercase tracking-[12px] mb-8 font-bold">Premium Takeaway Sector 1</p>
+                    <h1>Don <span class="italic font-light">Dino</span></h1>
+                    <div class="story-card">
+                        <h3 class="serif text-white mb-4 text-xl font-bold" style="color: var(--gold); text-shadow:none;">Cum a început totul...</h3>
+                        <p class="text-sm leading-relaxed opacity-100">Don Dino caffè s-a născut dintr-o pasiune simplă: dorința de a aduce ritualul autentic al Italiei direct la ușa ta. Am început în București, vrând să demonstrăm că o pizza artizanală și o cafea de specialitate pot fi livrate fără a pierde nicio fărâmă din calitatea de "fine dining". Astăzi, suntem destinația preferată pentru cei care prețuiesc rigoarea și gustul desăvârșit.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 1: MISIUNEA -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Locație" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <h2>Rigoare în <br><span class="italic font-light">fiecare extracție.</span></h2>
+                    <p class="max-w-3xl mx-auto">Fiecare ceașcă și fiecare aluat sunt tratate cu un respect obsesiv pentru calitate. Nu livrăm doar mâncare, livrăm un standard de excelență.</p>
+                    <div class="review-bubble mx-auto max-w-xl">"O bijuterie în Sectorul 1! Cafeaua este cu adevărat de specialitate, iar pizza are gustul autentic din Napoli." - Andrei V.</div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: INGREDIENTELE -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1595295333158-4742f28fbd85?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Ingrediente" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <span class="text-[#d4af37] text-[11px] uppercase tracking-[6px] mb-6 block font-bold" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Esența Don Dino</span>
+                    <h2>Importat din <br><span class="italic font-light">Inima Italiei.</span></h2>
+                    <p class="max-w-3xl mx-auto">Mozzarella fior di latte, roșii San Marzano maturate la soare și făină tip 00. Aceasta este baza succesului nostru.</p>
+                    <div class="review-bubble mx-auto max-w-xl">"Se simte imediat că ingredientele sunt de elită. Nu am mâncat o pizza mai bună în București." - Simona R.</div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: TRUST -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Coffee Cup" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <h2 class="text-[12rem] font-black leading-none gold-accent tracking-tighter" style="color: var(--gold); text-shadow: 0 10px 30px rgba(0,0,0,0.8);">4.9</h2>
+                    <p class="text-[#d4af37] text-[12px] uppercase tracking-[12px] mb-12 font-bold italic">Stele pe Google Maps</p>
+                    <p class="max-w-4xl mx-auto italic text-2xl font-light leading-relaxed">"Sute de oameni ne-au trecut pragul digital și ne-au onorat cu încrederea lor. Don Dino este despre comunitatea celor care iubesc calitatea."</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: CAFEA NEAGRA -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Black Coffee" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <p class="text-[#d4af37] text-[11px] uppercase tracking-[8px] mb-10 font-bold">The Black Coffee Ritual</p>
+                    <div class="menu-ritual">
+                        <div class="menu-item"><div class="item-info"><h4>Espresso</h4><span>Single Origin Selection</span></div><div class="item-price">12</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Double Espresso</h4><span>Double Shot Intensity</span></div><div class="item-price">18</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Americano</h4><span>Balanced & Clean Profile</span></div><div class="item-price">14</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Filter Coffee</h4><span>V60 Daily Brew</span></div><div class="item-price">16</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: CAFEA CU LAPTE -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1572288640481-7f3c3a9f99f2?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Milk Coffee" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <p class="text-[#d4af37] text-[11px] uppercase tracking-[8px] mb-10 font-bold">Milk & Texture</p>
+                    <div class="menu-ritual">
+                        <div class="menu-item"><div class="item-info"><h4>Cappuccino</h4><span>180ml • Silky micro-foam</span></div><div class="item-price">16</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Flat White</h4><span>Double shot • Creamy texture</span></div><div class="item-price">20</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Latte Macchiato</h4><span>250ml • Delicate layers</span></div><div class="item-price">18</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Cortado</h4><span>80ml • Spanish Ritual</span></div><div class="item-price">14</div></div>
+                    </div>
+                    <div class="review-bubble mx-auto max-w-lg mt-10">"Cel mai bun Flat White pe care l-am băut vreodată. Textura laptelui este perfectă." - Dan S.</div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: PIZZA INTRO -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Pizza Prep" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <p class="text-[#d4af37] text-[12px] uppercase tracking-[10px] mb-10 font-bold">Artizanat la 400°C</p>
+                    <h1 class="italic font-light tracking-tighter">Le Pizze <span class="not-italic font-black">Napoletane</span></h1>
+                    <button onclick="jump(7)" class="btn-gold mt-12">Vezi Meniul Food</button>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: PIZZA MENU -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Pizza Display" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <h2 class="italic text-5xl mb-12">Pizza Ritual</h2>
+                    <div class="menu-ritual">
+                        <div class="menu-item"><div class="item-info"><h4>Margherita Regale</h4><span>Mozzarella fior di latte, busuioc</span></div><div class="item-price">32</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Diavola Piccante</h4><span>Salam ventricina, chili</span></div><div class="item-price">38</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Quattro Formaggi</h4><span>Gorgonzola, parmezan, mozzarella</span></div><div class="item-price">42</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Prosciutto e Funghi</h4><span>Șuncă artizanală, ciuperci fresh</span></div><div class="item-price">36</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 8: PASTA MENU -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Pasta" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <h2 class="italic text-5xl mb-12">Paste & Prânz</h2>
+                    <div class="menu-ritual">
+                        <div class="menu-item"><div class="item-info"><h4>Pasta Carbonara</h4><span>Guanciale, pecorino, ou</span></div><div class="item-price">36</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Penne Arrabbiata</h4><span>Sos roșii picant, usturoi</span></div><div class="item-price">28</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Meniul Zilei (L-V)</h4><span>Supă sezonieră + Fel Gourmet</span></div><div class="item-price">29</div></div>
+                        <div class="menu-item"><div class="item-info"><h4>Tiramisu Artizanal</h4><span>Mascarpone, savoiardi</span></div><div class="item-price">18</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 9: REVIEWS WALL -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Community" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <h2 class="italic text-4xl mb-12">Ce spun clienții noștri</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto">
+                        <div class="review-bubble mt-0">"Servire ireproșabilă și gust divin. Pizza Carbonara este de încercat!" - Mihai T.</div>
+                        <div class="review-bubble mt-0">"Livrarea este foarte rapidă, mâncarea ajunge fierbinte. 5 stele!" - Elena G.</div>
+                        <div class="review-bubble mt-0">"Cafeaua de dimineață de aici este singurul motiv pentru care mă trezesc cu zâmbetul pe buze." - Vlad M.</div>
+                        <div class="review-bubble mt-0">"Calitatea ingredientelor se simte în fiecare mușcătură. Recomand cu drag!" - Ioana D.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 10: PORTFOLIO DUO -->
+            <section class="slide bg-[#0c0a09]">
+                <div class="content">
+                    <h2 class="text-4xl italic mb-12">Visual Journey</h2>
+                    <div class="duo-container">
+                        <div class="duo-item shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800" alt="Pizza Visual" onerror="handleImgError(this)">
+                        </div>
+                        <div class="duo-item shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&q=80&w=800" alt="Coffee Visual" onerror="handleImgError(this)">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 11: CONTACT -->
+            <section class="slide">
+                <img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&q=80&w=2000" class="slide-bg" alt="Map" onerror="handleImgError(this)">
+                <div class="slide-overlay"></div>
+                <div class="content">
+                    <h2 class="text-6xl md:text-[8rem] italic mb-12 tracking-tight leading-none uppercase">Te așteptăm.</h2>
+                    <div class="mb-16 space-y-6">
+                        <p class="text-[#d4af37] font-bold uppercase tracking-[6px] text-sm">Gen. Barbu Vladoianu 4, București</p>
+                        <p class="text-4xl font-light tracking-widest">0767 866 661</p>
+                        <p class="opacity-30 italic text-[10px] uppercase tracking-widest">L-V: 07:00-18:00 | Sâm-Dum: 08:00-16:00</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-10">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Don+Dino+Caffe+General+Barbu+Vladoianu+4" target="_blank" class="btn-gold">Indicații Maps</a>
+                        <a href="https://www.instagram.com/dondinocaffe/" target="_blank" class="btn-gold">Instagram</a>
+                        <a href="tel:0767866661" class="btn-gold">Sună acum</a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // IMAGE HEALING SCRIPT
+        function handleImgError(image) {
+            if (!image.dataset.retry) {
+                image.dataset.retry = "1";
+                const originalSrc = image.src;
+                image.src = originalSrc + (originalSrc.includes('?') ? '&' : '?') + 'cache=' + new Date().getTime();
+            } else if (image.dataset.retry === "1") {
+                image.dataset.retry = "2";
+                const alt = image.alt.toLowerCase();
+                if (alt.includes('pizza')) image.src = "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=1200";
+                else if (alt.includes('coffee') || alt.includes('cafea')) image.src = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1200";
+                else image.src = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200";
+            }
+        }
+
+        // NAVIGATION ENGINE
+        let currentIdx = 0;
+        const totalSlides = 11;
+        const slider = document.getElementById('main-slider');
+        const dotsContainer = document.getElementById('dots-container');
+        const slides = document.querySelectorAll('.slide');
+        let isMoving = false;
+
+        for(let i=0; i<=totalSlides; i++) {
+            const d = document.createElement('div');
+            d.className = 'dot' + (i === 0 ? ' active' : '');
+            d.onclick = () => jump(i);
+            dotsContainer.appendChild(d);
+        }
+        const dots = document.querySelectorAll('.dot');
+
+        function jump(idx) {
+            if (isMoving || idx < 0 || idx > totalSlides) return;
+            isMoving = true;
+            currentIdx = idx;
+            slider.style.transform = `translateX(-${currentIdx * 100}vw)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIdx));
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === currentIdx));
+            setTimeout(() => isMoving = false, 1600);
+        }
+
+        window.addEventListener('wheel', (e) => {
+            if (isMoving) return;
+            if (Math.abs(e.deltaY) > 35) jump(e.deltaY > 0 ? currentIdx + 1 : currentIdx - 1);
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (isMoving) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') jump(currentIdx + 1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') jump(currentIdx - 1);
+        });
+
+        let sX = 0;
+        window.addEventListener('touchstart', e => sX = e.touches[0].clientX, {passive: true});
+        window.addEventListener('touchend', e => {
+            let eX = e.changedTouches[0].clientX;
+            if (sX - eX > 75) jump(currentIdx + 1);
+            if (eX - sX > 75) jump(currentIdx - 1);
+        }, {passive: true});
+
+        window.onload = () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 800);
+            slides[0].classList.add('active');
+        };
+    </script>
+</body>
+</html>
